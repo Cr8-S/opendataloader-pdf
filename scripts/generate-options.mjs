@@ -26,8 +26,8 @@ const AUTO_GENERATED_HEADER_PYTHON = `# AUTO-GENERATED FROM options.json - DO NO
 # Run \`npm run generate-options\` to regenerate
 `;
 
-const AUTO_GENERATED_HEADER_MDX = `{/* AUTO-GENERATED FROM options.json - DO NOT EDIT DIRECTLY */}
-{/* Run \`npm run generate-options\` to regenerate */}
+const AUTO_GENERATED_HEADER_MD = `<!-- AUTO-GENERATED FROM options.json - DO NOT EDIT DIRECTLY -->
+<!-- Run \`npm run generate-options\` to regenerate -->
 
 `;
 
@@ -378,7 +378,7 @@ function generatePythonConvertOptionsMdx() {
   lines.push('description: Options for the Python convert function');
   lines.push('---');
   lines.push('');
-  lines.push(AUTO_GENERATED_HEADER_MDX);
+  lines.push(AUTO_GENERATED_HEADER_MD);
 
   // Build rows array
   const rows = [];
@@ -406,7 +406,7 @@ function generatePythonConvertOptionsMdx() {
   lines.push(...formatTable(['Parameter', 'Type', 'Default', 'Description'], rows));
   lines.push('');
 
-  const outputPath = join(ROOT_DIR, 'content/docs/reference/python-convert-options.mdx');
+  const outputPath = join(ROOT_DIR, 'content/docs/reference/python-convert-options.md');
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, lines.join('\n'));
   console.log(`Generated: ${outputPath}`);
@@ -422,7 +422,7 @@ function generateNodeConvertOptionsMdx() {
   lines.push('description: Options for the Node.js convert function');
   lines.push('---');
   lines.push('');
-  lines.push(AUTO_GENERATED_HEADER_MDX);
+  lines.push(AUTO_GENERATED_HEADER_MD);
 
   // Build rows array
   const rows = [];
@@ -447,7 +447,7 @@ function generateNodeConvertOptionsMdx() {
   lines.push(...formatTable(['Option', 'Type', 'Default', 'Description'], rows));
   lines.push('');
 
-  const outputPath = join(ROOT_DIR, 'content/docs/reference/node-convert-options.mdx');
+  const outputPath = join(ROOT_DIR, 'content/docs/reference/node-convert-options.md');
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, lines.join('\n'));
   console.log(`Generated: ${outputPath}`);
@@ -478,7 +478,7 @@ function generateOptionsReferenceMdx() {
     'description: Complete reference for all CLI options',
     '---',
     '',
-    AUTO_GENERATED_HEADER_MDX.trimEnd(),
+    AUTO_GENERATED_HEADER_MD.trimEnd(),
     '# CLI Options Reference',
     '',
     'This page documents all available CLI options for opendataloader-pdf.',
@@ -527,7 +527,7 @@ function generateOptionsReferenceMdx() {
     '',
   ];
 
-  const outputPath = join(ROOT_DIR, 'content/docs/reference/cli-options.mdx');
+  const outputPath = join(ROOT_DIR, 'content/docs/reference/cli-options.md');
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, lines.join('\n'));
   console.log(`Generated: ${outputPath}`);

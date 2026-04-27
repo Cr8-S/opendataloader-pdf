@@ -17,8 +17,8 @@ const ROOT_DIR = join(__dirname, '..');
 const schemaPath = join(ROOT_DIR, 'schema.json');
 const schema = JSON.parse(readFileSync(schemaPath, 'utf-8'));
 
-const AUTO_GENERATED_HEADER_MDX = `{/* AUTO-GENERATED FROM schema.json - DO NOT EDIT DIRECTLY */}
-{/* Run \`npm run generate-schema\` to regenerate */}
+const AUTO_GENERATED_HEADER_MD = `<!-- AUTO-GENERATED FROM schema.json - DO NOT EDIT DIRECTLY -->
+<!-- Run \`npm run generate-schema\` to regenerate -->
 
 `;
 
@@ -76,7 +76,7 @@ function generateJsonSchemaMdx() {
   lines.push('description: Understand the layout structure emitted by OpenDataLoader PDF');
   lines.push('---');
   lines.push('');
-  lines.push(AUTO_GENERATED_HEADER_MDX);
+  lines.push(AUTO_GENERATED_HEADER_MD);
 
   lines.push('Every conversion that includes the `json` format produces a hierarchical document describing detected elements (pages, tables, lists, captions, etc.). Use the following reference to map fields into your downstream processors.');
   lines.push('');
@@ -249,7 +249,7 @@ function generateJsonSchemaMdx() {
   );
   lines.push('');
 
-  const outputPath = join(ROOT_DIR, 'content/docs/reference/json-schema.mdx');
+  const outputPath = join(ROOT_DIR, 'content/docs/reference/json-schema.md');
   mkdirSync(dirname(outputPath), { recursive: true });
   writeFileSync(outputPath, lines.join('\n'));
   console.log(`Generated: ${outputPath}`);
